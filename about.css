@@ -1,0 +1,265 @@
+
+:root {
+    --primary-color: #3f51b5; /* A nice blue for ModeX */
+    --secondary-color: #f50057; /* Accent color */
+    --text-color: #333;
+    --background-color: #f8f8f8;
+    --header-height: 80px;
+    
+   
+
+}
+nav a.active {
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+/* Force the underline effect to show immediately on the active link */
+nav a.active::after {
+    transform: scaleX(1); 
+    background-color: var(--secondary-color);
+    /* !important ensures this always overrides the general transition-delay */
+    transition-delay: 0s !important; 
+}
+
+/* 2. Main Page Layout Container for About Us Content */
+.about-main {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 5%;
+    /* Semi-transparent white to read content against the body background image */
+    background-color: rgba(255, 255, 255, 0.95); 
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    /* Inherits position: relative; and z-index: 1 from main element */
+}
+
+/* 3. Hero Section (Title and Tagline) */
+.about-hero {
+    text-align: center;
+    padding: 60px 20px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 30px;
+}
+
+.about-hero h1 {
+    font-size: 3em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.about-hero .tagline {
+    font-size: 1.2em;
+    color: var(--text-color);
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* 4. Section Headings (Overrides the heavy border box from the main H2) */
+.about-section h2 {
+    text-align: center;
+    font-size: 2em;
+    margin: 0 auto 30px;
+    padding: 10px 20px;
+    border: none; /* Remove main h2 border */
+    border-bottom: 2px solid var(--secondary-color); /* Add a subtle bottom border */
+    border-radius: 0;
+    width: fit-content;
+    color: var(--text-color);
+    text-shadow: none;
+    display: block;
+}
+
+/* 5. Vision and Mission Cards Layout */
+.vision-mission .content-wrapper {
+    display: flex;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+.mission-card {
+    flex: 1;
+    padding: 25px;
+    background-color: var(--background-color); 
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid var(--secondary-color);
+    transition: transform 0.3s;
+}
+
+.mission-card:hover {
+    transform: translateY(-5px);
+}
+
+.mission-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+/* 6. Values Grid Layout */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: center;
+    padding: 0 20px;
+    margin-bottom: 30px;
+}
+
+.value-item {
+    padding: 25px 15px;
+    border: 1px solid rgba(63, 81, 181, 0.1);
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.value-item .icon {
+    font-size: 2.8em;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+/* 7. Call to Action Section */
+.call-to-action {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    /* Matches the bottom curvature of the .about-main container */
+    border-radius: 0 0 10px 10px; 
+    margin-bottom: 0; 
+}
+
+.call-to-action h2 {
+    color: white;
+    border-bottom: none;
+    margin-bottom: 20px;
+    text-shadow: none;
+}
+
+.call-to-action p {
+    font-size: 1.1em;
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+.shop-link {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: black;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.shop-link:hover {
+    background-color: #c51162;
+    transform: translateY(-2px);
+}
+
+/* 8. Responsive adjustments for About Page */
+@media (max-width: 900px) {
+    .vision-mission .content-wrapper,
+    .values-grid {
+        grid-template-columns: 1fr; /* Stack columns on tablet/small screens */
+        gap: 20px;
+    }
+    .about-main {
+        padding: 0; 
+        box-shadow: none; 
+    }
+    ooter {
+    background-color: #333;
+    color: white;
+    padding: 40px 5%;
+    margin-top: 50px;
+}
+
+.footer {
+    background-color: #333;
+    color: white;
+    padding: 40px 5%;
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-section {
+    flex-basis: calc(33% - 20px);
+    min-width: 250px;
+}
+
+.footer-section h3 {
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.footer-section p, .footer-section li, .newsletter input {
+    font-size: 0.95em;
+    opacity: 0.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: white;
+    text-decoration: none;
+    line-height: 2.2;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: var(--secondary-color);
+}
+
+.social-links a {
+    display: inline-block;
+    font-size: 1.5em;
+    margin-right: 15px;
+}
+
+.newsletter {
+    margin-top: 20px;
+}
+
+.newsletter input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #444;
+    color: white;
+}
+
+.newsletter button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.newsletter button:hover {
+    background-color: #c51162;
+}
+
+}

@@ -1,0 +1,451 @@
+/* --- Global Styles --- */
+:root {
+    --primary-color: #3f51b5; /* A nice blue for ModeX */
+    --secondary-color: #f50057; /* Accent color */
+    --text-color: #333;
+    --background-color: #f8f8f8;
+    --header-height: 80px;
+    
+    --body-background-image: url(background\ 3.avif); /* Example background image */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+     
+  font-family: "Source Code Pro", cursive;
+  
+  
+
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+
+    /* === UPDATED: Full Page Background Image === */
+    background-image: var(--body-background-image);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Makes the background fixed while content scrolls */
+}
+
+h2 {
+    
+    font-size: 2em;
+    color: black;
+    text-shadow: 3px 3px 5px darkblue; 
+
+    /* CENTERING FIX */
+    text-align: center; /* Centers the text inside the element */
+    display:block; /* Crucial: Shrinks the element's width to fit the content */
+    margin: 30px auto 20px; /* Crucial: Centers the narrow element itself */
+
+    /* Border Box Styles */
+    border: 3px solid var(--secondary-color);
+    padding: 10px 20px; 
+    border-radius: 8px; 
+}
+
+/* --- Header & Navigation --- */
+header {
+   background-color: #F0FFFF;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* Brand Logo (Top Left) */
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+/* Search Bar (Middle) */
+.search-container {
+    display: flex;
+    flex-grow: 1; 
+    max-width: 500px;
+    margin: 0 40px;
+    border: 2px solid var(--primary-color);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.search-input {
+    padding: 10px 15px;
+    border: none;
+    flex-grow: 1;
+    font-size: 1em;
+    outline: none;
+}
+
+.search-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+.search-button:hover {
+    background-color: #303f9f;
+}
+
+/* Navigation (Top Right) */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    /* Initial state for the underline */
+    &::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background-color: var(--secondary-color);
+        bottom: 0;
+        left: 0;
+        transform: scaleX(0); /* Start hidden */
+        /* Specified transition with 0.5s delay */
+        transition: transform 0.3s ease-in-out 0.5s; 
+    }
+}
+
+nav a:hover {
+    color: var(--secondary-color);
+}
+
+/* Hover underline effect with 0.5s delay */
+nav a:hover::after {
+    transform: scaleX(1); /* Reveal underline */
+    transition-delay: 0s; /* Remove delay on hover to show immediately */
+}
+
+/* --- Banner Section --- */
+
+
+
+/* --- Best Deals Corner --- */
+.best-deals {
+    padding: 20px 5%;
+}
+.text-dec{
+    text-decoration:line-through ;
+}
+.trending-grid {
+    display: grid;
+    /* Adjust minmax to accommodate the new image size plus padding */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* e.g. 150px + padding */
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto 50px;
+}
+
+.trending-item {
+    background-color:#F0FFFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.trending-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Best Deals Corner --- */
+/* ... (lines omitted) ... */
+
+.trending-img {
+    width: 150px; /* Adjusted width */
+    height: 190px; /* Adjusted height */
+    object-fit: cover; /* Ensures image fills the specified dimensions */
+    margin: 0 auto; /* Center the image if its container allows */
+    display: block; /* Ensure margin auto works */
+    border-bottom: 1px solid peachpuff; /* Add a subtle separator */
+}
+
+/* ... (lines omitted) ... */
+
+.deal-info {
+    padding: 15px 10px;
+    font-weight: bold;
+    color: var(--secondary-color);
+    font-size: 1.1em;
+}
+
+.shop-now {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.shop-now:hover {
+    background-color: #303f9f;
+}
+
+/* --- Product Grid --- */
+.product-grid-section {
+    padding: 20px 5%;
+}
+
+.product-grid {
+    display: grid;
+    /* 3 Columns layout */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.product-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s;
+}
+
+.product-card:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Product Grid --- */
+/* ... (lines omitted) ... */
+
+.product-img-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    /* === ADJUSTMENT HERE: New aspect ratio for 150x190px (190 / 150 = 1.266) === */
+    padding-bottom: calc(190 / 150 * 100%); /* Height / Width * 100% */
+}
+
+.product-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image fills the container */
+    display: block;
+}
+
+/* ... (lines omitted) ... */
+
+/* Replicating the provided image attributes for product images */
+.product-img[data-highres-loaded="true"] {
+    filter: none;
+    opacity: 1;
+    transition: filter 0.5s ease-in-out, opacity 0.5s ease-in-out;
+}
+
+.product-info {
+    padding: 15px;
+    text-align: center;
+}
+
+.product-info h3 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+    color: var(--primary-color);
+}
+
+.product-info .price {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.add-to-cart {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart:hover {
+    background-color: #c51162;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #333;
+    color: white;
+    padding: 40px 5%;
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-section {
+    flex-basis: calc(33% - 20px);
+    min-width: 250px;
+}
+
+.footer-section h3 {
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.footer-section p, .footer-section li, .newsletter input {
+    font-size: 0.95em;
+    opacity: 0.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: white;
+    text-decoration: none;
+    line-height: 2.2;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: var(--secondary-color);
+}
+
+.social-links a {
+    display: inline-block;
+    font-size: 1.5em;
+    margin-right: 15px;
+}
+
+.newsletter {
+    margin-top: 20px;
+}
+
+.newsletter input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #444;
+    color: white;
+}
+
+.newsletter button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.newsletter button:hover {
+    background-color: #c51162;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    opacity: 0.7;
+    font-size: 0.9em;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 900px) {
+    .product-grid {
+    display: grid;
+    /* Adjust if cards seem too wide for the images */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Example: min width 200px per column */
+    gap: 25px;
+    max-width: 1200px; /* Keep this if you want wider grid, adjust if you want more compact */
+    margin: auto;
+}
+}
+
+@media (max-width: 600px) {
+    .header-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        padding: 10px 0;
+    }
+    header {
+        height: auto;
+        position: static;
+    }
+    .logo {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    .search-container {
+        max-width: 90%;
+        margin: 10px 0;
+        order: 3; 
+    }
+    nav {
+        order: 2;
+        margin-bottom: 10px;
+    }
+    nav ul {
+        gap: 15px;
+    }
+    .product-grid {
+        grid-template-columns: 1fr; /* Single column on small screens */
+    }
+    .footer-section {
+        flex-basis: 100%;
+    }
+}

@@ -1,0 +1,241 @@
+:root {
+  --primary-color: #3f51b5;
+  --secondary-color: #f50057;
+  --text-color: #333;
+  --background-color: #f8f8f8;
+}
+
+body {
+  font-family: "Source Code Pro", cursive;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  background-image: url(background\ 3.avif);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  margin: 0;
+}
+
+/* Header */
+header {
+  background-color: #f0ffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.logo {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* Search bar */
+.search-container {
+  display: flex;
+  flex-grow: 1;
+  max-width: 500px;
+  margin: 0 40px;
+  border: 2px solid var(--primary-color);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.search-input {
+  flex-grow: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+}
+
+.search-button {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+/* Nav links */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  position: relative;
+  font-weight: 500;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: var(--secondary-color);
+  bottom: 0;
+  left: 0;
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Shop Section */
+.shop-section {
+  padding: 40px 5%;
+  text-align: center;
+}
+
+.shop-section h2 {
+  color: black;
+  text-shadow: 3px 3px 5px darkblue;
+  border: 3px solid var(--secondary-color);
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+/* Grid Layout */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+/* Uniform Product Card */
+.product-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s;
+  height: 400px; /* slightly increased for spacing */
+  padding-bottom: 10px; /* ensures button fits nicely */
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: contain; /* shows full image */
+  object-position: center;
+  background-color: #f9f9f9; /* optional clean background */
+  border-radius: 10px 10px 0 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.product-card img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.product-info {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-grow: 1; /* fills leftover space */
+}
+
+.product-info h3 {
+  color: var(--primary-color);
+  font-size: 1em;
+  margin: 5px 0;
+  height: 40px;
+  overflow: hidden;
+}
+
+.price {
+  color: var(--secondary-color);
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.add-to-cart {
+  background-color: var(--secondary-color);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: auto; /* keeps button at bottom */
+  transition: background-color 0.3s ease;
+}
+
+.add-to-cart:hover {
+  background-color: #c51162;
+}
+ 
+/* Footer */
+footer {
+  background-color: #333;
+  color: #fff;
+  padding: 40px 5%;
+  margin-top: 50px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-section h3 {
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.footer-section a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-section a:hover {
+  color: var(--secondary-color);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9em;
+  opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+}
